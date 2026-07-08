@@ -1,0 +1,5 @@
+# Datos de clientes (PII) — nunca se suben públicamente
+*.csv
+
+# Capturas sueltas sin usar en el documento
+Hour Conversion.png
