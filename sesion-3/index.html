@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Revisión de contenido — Landings v4 — A&C Control de Plagas</title>
+<style>
+  :root{
+    --primary:#D96A0E;
+    --primary-dark:#b55909;
+    --secondary:#3A6B28;
+    --bg-warm:#FFF8F2;
+    --bg-green:#f5faf2;
+    --text-dark:#333333;
+    --text-muted:#6b7280;
+    --white:#ffffff;
+    --ok:#3A6B28;
+    --ok-bg:#eef6ea;
+    --warn:#b5790e;
+    --warn-bg:#fff6e0;
+    --blocked:#b3341e;
+    --blocked-bg:#fbeae7;
+    --border:#e8ddd0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Arial,sans-serif;
+    color:var(--text-dark);
+    background:var(--bg-warm);
+    font-size:14px;
+    line-height:1.45;
+  }
+  .page{
+    max-width:900px;
+    margin:0 auto;
+    padding:36px 40px;
+    background:var(--white);
+  }
+  .cover{background:var(--bg-warm);}
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:700;color:var(--primary-dark);
+    text-transform:uppercase;letter-spacing:.06em;font-size:13px;
+    margin-bottom:18px;
+  }
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--primary);}
+  h1{font-size:26px;margin:0 0 6px;color:var(--primary-dark);}
+  h2.subtitle{font-size:15px;font-weight:400;color:var(--text-muted);margin:0 0 28px;}
+  .legend{
+    display:flex;gap:18px;flex-wrap:wrap;
+    background:var(--white);border:1px solid var(--border);border-radius:10px;
+    padding:14px 18px;margin-bottom:26px;
+  }
+  .legend span{font-size:13px;display:flex;align-items:center;gap:6px;}
+  table.summary{width:100%;border-collapse:collapse;margin-bottom:30px;}
+  table.summary th{
+    text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;
+    color:var(--text-muted);border-bottom:2px solid var(--border);padding:8px 10px;
+  }
+  table.summary td{padding:12px 10px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top;}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+    font-size:12px;font-weight:600;white-space:nowrap;
+  }
+  .badge.ok{background:var(--ok-bg);color:var(--ok);}
+  .badge.warn{background:var(--warn-bg);color:var(--warn);}
+  .badge.blocked{background:var(--blocked-bg);color:var(--blocked);}
+  .cross-box{
+    background:var(--bg-green);border:1px solid #d7e8cd;border-radius:10px;
+    padding:16px 20px;font-size:13.5px;
+  }
+  .cross-box h3{margin:0 0 8px;font-size:14px;color:var(--secondary);}
+  .cross-box ul{margin:0;padding-left:18px;}
+  .cross-box li{margin-bottom:4px;}
+
+  /* Landing pages */
+  .landing-header{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    border-bottom:3px solid var(--primary);padding-bottom:12px;margin-bottom:22px;
+  }
+  .landing-header h1{margin:0;font-size:24px;}
+  .landing-header .hook{font-size:13px;color:var(--text-muted);font-style:italic;margin-top:4px;}
+  .cards{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;
+  }
+  .card{
+    border:1px solid var(--border);border-radius:10px;padding:12px 14px;
+    background:var(--white);
+  }
+  .card.ok{border-left:5px solid var(--ok);}
+  .card.warn{border-left:5px solid var(--warn);}
+  .card.blocked{border-left:5px solid var(--blocked);background:var(--blocked-bg);}
+  .card .icon{font-size:15px;margin-right:6px;}
+  .card .title{font-weight:600;font-size:13.5px;}
+  .card .note{font-size:12.5px;color:var(--text-muted);margin-top:3px;}
+  .card.blocked .note{color:#7a2416;}
+
+  .cta-box{
+    background:#effaf1;border:1px dashed var(--secondary);border-radius:10px;
+    padding:14px 18px;margin-bottom:16px;font-size:13px;
+  }
+  .cta-box .label{font-weight:700;color:var(--secondary);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
+  .cta-box .msg{
+    background:var(--white);border-radius:8px;padding:8px 12px;font-family:monospace;
+    font-size:12.5px;color:var(--text-dark);display:inline-block;
+  }
+  .cta-box .locations{margin-top:8px;color:var(--text-muted);font-size:12px;}
+
+  .open-question{
+    background:var(--blocked-bg);border:1px solid #f0c9c0;border-radius:10px;
+    padding:14px 18px;font-size:13.5px;
+  }
+  .open-question .label{font-weight:700;color:var(--blocked);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+
+  .script-card{
+    border:1px solid var(--border);border-radius:10px;padding:14px 18px;
+    background:var(--white);margin-bottom:14px;
+  }
+  .script-card h3{margin:0 0 4px;font-size:15px;color:var(--primary-dark);}
+  .script-card .hook{font-size:12.5px;color:var(--text-muted);font-style:italic;margin-bottom:8px;}
+  .script-card ol{margin:0;padding-left:20px;font-size:13px;}
+  .script-card li{margin-bottom:3px;}
+
+  .page-break{page-break-after:always;}
+  @media print{
+    body{background:var(--white);}
+    .page{padding:20px 28px;max-width:100%;}
+    .page-break{page-break-after:always;}
+  }
+  @page{margin:14mm;}
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<div class="page cover page-break">
+  <div class="brand"><span class="dot"></span> A&amp;C Control de Plagas — aycmip.cl</div>
+  <h1>Revisión de contenido — 5 landings de servicio nuevas (v4)</h1>
+  <h2 class="subtitle">Para revisar juntos antes de publicarlas oficialmente en el sitio</h2>
+
+  <div class="legend">
+    <span class="badge ok">🟢 Revisado y aprobado</span>
+    <span class="badge warn">🟡 Pendiente de revisión</span>
+    <span class="badge blocked">🔴 Bloqueado — falta algo concreto</span>
+  </div>
+
+  <table class="summary">
+    <tr><th>Landing</th><th>Estado</th><th>Qué falta</th></tr>
+    <tr>
+      <td><strong>Desratización</strong></td>
+      <td><span class="badge ok">🟢 Revisada 15-ago</span></td>
+      <td>3 puntos pendientes de esa misma revisión (ver su página)</td>
+    </tr>
+    <tr>
+      <td><strong>Predemolición</strong></td>
+      <td><span class="badge warn">🟡 Sin revisar</span></td>
+      <td>1 pregunta legal sin responder</td>
+    </tr>
+    <tr>
+      <td><strong>Desinsectación</strong></td>
+      <td><span class="badge warn">🟡 Sin revisar</span></td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><strong>Sanitización</strong></td>
+      <td><span class="badge warn">🟡 Sin revisar</span></td>
+      <td>1 pregunta legal sin responder</td>
+    </tr>
+    <tr>
+      <td><strong>Control de Palomas</strong></td>
+      <td><span class="badge warn">🟡 Sin revisar</span></td>
+      <td>—</td>
+    </tr>
+  </table>
+
+  <div class="cross-box">
+    <h3>Pendientes que afectan a las 5 landings por igual</h3>
+    <ul>
+      <li>🔴 <strong>Testimonios:</strong> cada landing tiene un testimonio de ejemplo (no es una reseña real de cliente) — falta que Francisco aporte uno por servicio.</li>
+      <li>🟡 <strong>Video del hero:</strong> las 5 reusan hoy el video de Termitas como placeholder. Guion de grabación listo para las 5 (aparte de este documento).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== DESRATIZACIÓN ===================== -->
+<div class="page page-break">
+  <div class="landing-header">
+    <div>
+      <h1>Desratización</h1>
+      <div class="hook">"Los roedores no esperan. Cada día que pasa, la colonia se reproduce."</div>
+    </div>
+    <span class="badge ok">🟢 Revisada 15-ago-2026</span>
+  </div>
+
+  <div class="cards">
+    <div class="card ok"><span class="icon">🟢</span><span class="title">Hero + señales de alerta</span></div>
+    <div class="card ok"><span class="icon">🟢</span><span class="title">Cotizador</span></div>
+    <div class="card ok"><span class="icon">🟢</span><span class="title">Cobertura Región de Valparaíso</span></div>
+    <div class="card blocked"><span class="icon">🔴</span><span class="title">Especies de roedor</span>
+      <div class="note">Falta la 4ta tarjeta (ratón de cola larga) — sin foto real de la especie no se agrega.</div>
+    </div>
+    <div class="card blocked"><span class="icon">🔴</span><span class="title">Método de Control de Roedores</span>
+      <div class="note">Usa una imagen genérica de encabezado — falta foto real del método.</div>
+    </div>
+    <div class="card blocked"><span class="icon">🔴</span><span class="title">"Por qué fallan los métodos caseros"</span>
+      <div class="note">Francisco pidió reescribirla — sin texto nuevo acordado aún.</div>
+    </div>
+    <div class="card ok"><span class="icon">🟢</span><span class="title">Credenciales + Garantía</span></div>
+    <div class="card ok"><span class="icon">🟢</span><span class="title">FAQ + CTA final</span>
+      <div class="note">Incluye la FAQ nueva de Hantavirus, ya corregida.</div>
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <div class="label">CTA de WhatsApp usado en 6 puntos de la página</div>
+    <div class="msg">"Hola, vi su página (detalle del servicio) y necesito ayuda con una plaga de ratones."</div>
+    <div class="locations">Mismo mensaje adaptado en: menú, contacto, detalle del servicio, urgencia, garantía y pie de página.</div>
+  </div>
+</div>
+
+<!-- ===================== PREDEMOLICIÓN ===================== -->
+<div class="page page-break">
+  <div class="landing-header">
+    <div>
+      <h1>Predemolición</h1>
+      <div class="hook">"La demolición no espera, pero una plaga activa sí puede detenerla."</div>
+    </div>
+    <span class="badge warn">🟡 Sin revisar</span>
+  </div>
+
+  <div class="cards">
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Hero + "¿Vas a demoler sin saber qué hay dentro?"</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Cotizador de inspección</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Cobertura Región de Valparaíso</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">"¿Qué incluye la inspección?"</span>
+      <div class="note">Redactado con criterio general — esta landing no tiene un blog fuente como las demás.</div>
+    </div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Protocolo de Inspección Predemolición</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Por qué funciona nuestro método</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Credenciales + Garantía</span></div>
+    <div class="card blocked"><span class="icon">🔴</span><span class="title">FAQ + CTA final</span>
+      <div class="note">Pregunta abierta marcada con TODO (ver abajo).</div>
+    </div>
+  </div>
+
+  <div class="open-question">
+    <div class="label">Pregunta abierta para Francisco</div>
+    ¿La inspección de predemolición es obligatoria por ley, o es un servicio opcional que ofrecemos como valor agregado? Necesitamos su respuesta para cerrar la FAQ.
+  </div>
+
+  <div class="cta-box" style="margin-top:16px;">
+    <div class="label">CTA de WhatsApp usado en 6 puntos de la página</div>
+    <div class="msg">"Hola, vi su página (detalle del servicio) y necesito una inspección de predemolición."</div>
+    <div class="locations">Mismo mensaje adaptado en: menú, contacto, detalle del servicio, urgencia, garantía y pie de página.</div>
+  </div>
+</div>
+
+<!-- ===================== DESINSECTACIÓN ===================== -->
+<div class="page page-break">
+  <div class="landing-header">
+    <div>
+      <h1>Desinsectación</h1>
+      <div class="hook">"Estas plagas no esperan. Cada día que pasa, aumenta el riesgo."</div>
+    </div>
+    <span class="badge warn">🟡 Sin revisar</span>
+  </div>
+
+  <div class="cards">
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Hero + señales de alerta</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Cotizador</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Cobertura Región de Valparaíso</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Especialistas en plaga de interior y exterior</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Método de Tratamiento</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Por qué funciona nuestro método</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Credenciales + Garantía</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">FAQ + CTA final</span></div>
+  </div>
+
+  <div class="cta-box">
+    <div class="label">CTA de WhatsApp usado en 6 puntos de la página</div>
+    <div class="msg">"Hola, vi su página (detalle del servicio) y necesito ayuda con una plaga de arañas, avispas u hormigas."</div>
+    <div class="locations">Mismo mensaje adaptado en: menú, contacto, detalle del servicio, urgencia, garantía y pie de página.</div>
+  </div>
+</div>
+
+<!-- ===================== SANITIZACIÓN ===================== -->
+<div class="page page-break">
+  <div class="landing-header">
+    <div>
+      <h1>Sanitización</h1>
+      <div class="hook">"No esperes a una fiscalización para sanitizar tu espacio."</div>
+    </div>
+    <span class="badge warn">🟡 Sin revisar</span>
+  </div>
+
+  <div class="cards">
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Hero + "¿Necesitas sanitizar tu espacio?"</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Cotizador</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Cobertura Región de Valparaíso</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">"¿Qué incluye la sanitización?"</span>
+      <div class="note">Redactado con criterio general — esta landing no tiene un blog fuente como las demás.</div>
+    </div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Protocolo de Sanitización</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Por qué funciona nuestro método</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Credenciales + Garantía</span></div>
+    <div class="card blocked"><span class="icon">🔴</span><span class="title">FAQ + CTA final</span>
+      <div class="note">Pregunta abierta marcada con TODO (ver abajo).</div>
+    </div>
+  </div>
+
+  <div class="open-question">
+    <div class="label">Pregunta abierta para Francisco</div>
+    ¿En qué rubros o tipos de industria aplica específicamente la sanitización bajo el DS 157/05? Necesitamos su respuesta para cerrar la FAQ.
+  </div>
+
+  <div class="cta-box" style="margin-top:16px;">
+    <div class="label">CTA de WhatsApp usado en 6 puntos de la página</div>
+    <div class="msg">"Hola, vi su página (detalle del servicio) y necesito un servicio de sanitización."</div>
+    <div class="locations">Mismo mensaje adaptado en: menú, contacto, detalle del servicio, urgencia, garantía y pie de página.</div>
+  </div>
+</div>
+
+<!-- ===================== PALOMAS ===================== -->
+<div class="page page-break">
+  <div class="landing-header">
+    <div>
+      <h1>Control de Palomas</h1>
+      <div class="hook">"El guano no espera. Cada día que pasa, el daño a tu fachada aumenta."</div>
+    </div>
+    <span class="badge warn">🟡 Sin revisar</span>
+  </div>
+
+  <div class="cards">
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Hero + señales de palomas</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Cotizador</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Cobertura Región de Valparaíso</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Especialistas en la plaga urbana</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Método de Control</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Por qué funciona nuestro método</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">Credenciales + Garantía</span></div>
+    <div class="card warn"><span class="icon">🟡</span><span class="title">FAQ + CTA final</span></div>
+  </div>
+
+  <div class="cta-box">
+    <div class="label">CTA de WhatsApp usado en 6 puntos de la página</div>
+    <div class="msg">"Hola, vi su página (detalle del servicio) y necesito ayuda con una plaga de palomas."</div>
+    <div class="locations">Mismo mensaje adaptado en: menú, contacto, detalle del servicio, urgencia, garantía y pie de página.</div>
+  </div>
+</div>
+
+<!-- ===================== GUIONES HERO VIDEO ===================== -->
+<div class="page">
+  <div class="landing-header">
+    <div>
+      <h1>Guiones — hero video de cada servicio</h1>
+      <div class="hook">Mismo tratamiento visual que el hero de Termitas ya grabado (HD, filtro cálido). Sin diálogo ni voz en off — video ambiente en loop, 10-15s cada uno.</div>
+    </div>
+  </div>
+
+  <div class="script-card">
+    <h3>Desratización</h3>
+    <div class="hook">"Los roedores no esperan, la colonia se reproduce."</div>
+    <ol>
+      <li>Técnico AyC uniformado llega a la propiedad, maletín en mano.</li>
+      <li>Primer plano de manos instalando una estación de cebado junto a un muro/rincón de bodega.</li>
+      <li>Técnico con linterna revisando un espacio reducido (entretecho, bajo mueble).</li>
+      <li>Plano medio del técnico cerrando la visita con el cliente, transmitiendo confianza.</li>
+    </ol>
+  </div>
+
+  <div class="script-card">
+    <h3>Predemolición</h3>
+    <div class="hook">"La demolición no espera, pero una plaga activa sí puede detenerla."</div>
+    <ol>
+      <li>Técnico con casco/chaleco reflectante llegando a la estructura a demoler.</li>
+      <li>Primer plano con linterna inspeccionando vigas o cimientos.</li>
+      <li>Técnico registrando la inspección en tablet o formulario.</li>
+      <li>Entrega del informe/certificado al cliente o contratista.</li>
+    </ol>
+  </div>
+
+  <div class="script-card">
+    <h3>Desinsectación</h3>
+    <div class="hook">"Estas plagas no esperan, aumenta el riesgo."</div>
+    <ol>
+      <li>Técnico preparando el equipo de fumigación junto al vehículo AyC.</li>
+      <li>Aplicación de tratamiento en un rincón exterior (alero, jardín).</li>
+      <li>Primer plano de la boquilla aplicando producto en una grieta.</li>
+      <li>Técnico retirándose con gesto de "listo".</li>
+    </ol>
+  </div>
+
+  <div class="script-card">
+    <h3>Sanitización</h3>
+    <div class="hook">"No esperes a una fiscalización para sanitizar."</div>
+    <ol>
+      <li>Técnico con EPP completo ingresando a un espacio comercial/industrial.</li>
+      <li>Aplicación con nebulizador, plano amplio con niebla ligera.</li>
+      <li>Primer plano de superficie siendo desinfectada.</li>
+      <li>Técnico retirando el equipo de protección, ambiente ya limpio de fondo.</li>
+    </ol>
+  </div>
+
+  <div class="script-card">
+    <h3>Control de Palomas</h3>
+    <div class="hook">"El guano no espera, el daño a la fachada aumenta."</div>
+    <ol>
+      <li>Técnico subiendo a azotea/balcón con equipo de instalación.</li>
+      <li>Primer plano instalando púas o malla anti-palomas en cornisa.</li>
+      <li>Plano general de la fachada con el sistema instalado.</li>
+      <li>Técnico bajando y confirmando el trabajo con el cliente.</li>
+    </ol>
+  </div>
+</div>
+
+</body>
+</html>
